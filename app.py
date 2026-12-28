@@ -42,7 +42,9 @@ def job(d):
         except Exception as e:
             msg = 'تبدیل انجام نشد. یک ویدئوی کوتاه‌تر و کم‌حجم‌تر امتحان کن.'
             print(type(e).__name__)
-        tg('sendMessage', {'chat_id': uid, 'text': msg})
+        b = lambda t, d: {'text': t, 'callback_data': d}
+        menu = {'inline_keyboard': [[b('✅ اتمام', 'f'), b('📦 پک‌های من', 'l'), b('🗑 حذف پک', 'dl')]]}
+        tg('sendMessage', {'chat_id': uid, 'text': msg, 'reply_markup': json.dumps(menu)})
 
 class H(BaseHTTPRequestHandler):
     def reply(self, code):
